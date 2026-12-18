@@ -1,27 +1,21 @@
+using HealthTrackerL00184357.ViewModels;
+
 namespace HealthTrackerL00184357.Views;
 
 public partial class ActivityPage : ContentPage
 {
-    public ActivityPage()
+    private readonly ActivityViewModel _viewModel;
+
+    public ActivityPage(ActivityViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel = viewModel;
+        BindingContext = viewModel;
     }
 
-    private void OnSaveActivityClicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        if (ActivityPicker.SelectedIndex == -1)
-        {
-            StatusLabel.Text = "Please select an activity.";
-            return;
-        }
-
-        if (!int.TryParse(DurationEntry.Text, out int duration) ||
-            duration <= 0)
-        {
-            StatusLabel.Text = "Enter a duration greater than zero.";
-            return;
-        }
-
-        StatusLabel.Text = "Activity recorded for this demo.";
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

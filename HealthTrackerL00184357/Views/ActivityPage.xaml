@@ -2,12 +2,18 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:HealthTrackerL00184357.Models"
+    xmlns:vm="clr-namespace:HealthTrackerL00184357.ViewModels"
     x:Class="HealthTrackerL00184357.Views.ActivityPage"
+    x:DataType="vm:ActivityViewModel"
     Title="Exercise and Activity"
     BackgroundColor="#F5F8F6">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="18">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="700"
+                             HorizontalOptions="Center">
 
             <Label Text="Exercise and Activity"
                    FontSize="28"
@@ -18,9 +24,7 @@
                    FontSize="14"
                    TextColor="#52665B" />
 
-            <Border Padding="18"
-                    BackgroundColor="White"
-                    Stroke="#E0E7E3">
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
@@ -32,42 +36,32 @@
                            TextColor="#1B6B50" />
 
                     <Label Text="Activity type" />
-                    <Picker x:Name="ActivityPicker"
-                            Title="Choose an activity">
-                        <Picker.Items>
-                            <x:String>Walking</x:String>
-                            <x:String>Running</x:String>
-                            <x:String>Cycling</x:String>
-                            <x:String>Swimming</x:String>
-                            <x:String>Gym workout</x:String>
-                        </Picker.Items>
-                    </Picker>
+                    <Picker Title="Choose an activity"
+                            ItemsSource="{Binding ActivityTypes}"
+                            SelectedItem="{Binding SelectedActivityType}" />
 
                     <Label Text="Duration (minutes)" />
-                    <Entry x:Name="DurationEntry"
-                           Placeholder="e.g. 30"
-                           Keyboard="Numeric" />
+                    <Entry Placeholder="e.g. 30"
+                           Keyboard="Numeric"
+                           Text="{Binding DurationText}" />
 
                     <Label Text="Distance (km, optional)" />
-                    <Entry x:Name="DistanceEntry"
-                           Placeholder="e.g. 2.5"
-                           Keyboard="Numeric" />
+                    <Entry Placeholder="e.g. 2.5"
+                           Keyboard="Numeric"
+                           Text="{Binding DistanceText}" />
 
                     <Button Text="Save Activity"
                             BackgroundColor="#1B6B50"
                             TextColor="White"
                             CornerRadius="12"
-                            Clicked="OnSaveActivityClicked" />
+                            Command="{Binding SaveCommand}" />
 
-                    <Label x:Name="StatusLabel"
-                           Text=""
+                    <Label Text="{Binding StatusMessage}"
                            TextColor="#1B6B50" />
                 </VerticalStackLayout>
             </Border>
 
-            <Border Padding="18"
-                    BackgroundColor="White"
-                    Stroke="#E0E7E3">
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
@@ -78,12 +72,38 @@
                            FontAttributes="Bold"
                            TextColor="#1B6B50" />
 
-                    <Label Text="Walking — 30 minutes"
-                           TextColor="#52665B" />
-                    <Label Text="Cycling — 45 minutes"
-                           TextColor="#52665B" />
-                    <Label Text="Running — 20 minutes"
-                           TextColor="#52665B" />
+                    <VerticalStackLayout Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding Activities}">
+                        <BindableLayout.EmptyView>
+                            <Label Text="No activities yet. Record your first one above."
+                                   TextColor="#52665B" />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ActivityRecord">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding ActivityType}"
+                                               FontAttributes="Bold"
+                                               TextColor="#1B6B50" />
+                                        <Label Text="{Binding Summary}"
+                                               TextColor="#52665B" />
+                                        <Label Text="{Binding RecordedAt, StringFormat='{0:dd MMM yyyy, HH:mm}'}"
+                                               FontSize="12"
+                                               TextColor="#52665B" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1"
+                                            Text="Delete"
+                                            FontSize="12"
+                                            BackgroundColor="#B3261E"
+                                            TextColor="White"
+                                            CornerRadius="10"
+                                            VerticalOptions="Center"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=DeleteCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 

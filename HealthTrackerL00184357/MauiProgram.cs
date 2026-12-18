@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using HealthTrackerL00184357.Services;
+using HealthTrackerL00184357.ViewModels;
+using HealthTrackerL00184357.Views;
 
 namespace HealthTrackerL00184357
 {
@@ -18,6 +21,9 @@ namespace HealthTrackerL00184357
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddTransient<ActivityViewModel>();
+            builder.Services.AddTransient<ActivityPage>();
 
             return builder.Build();
         }

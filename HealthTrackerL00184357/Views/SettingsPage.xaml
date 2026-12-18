@@ -32,7 +32,6 @@
                    FontSize="14"
                    TextColor="#52665B" />
 
-            <!-- Preferences -->
             <Border Padding="18"
                     BackgroundColor="White"
                     Stroke="#E0E7E3">
