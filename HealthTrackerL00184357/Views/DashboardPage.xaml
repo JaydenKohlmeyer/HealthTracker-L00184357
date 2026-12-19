@@ -1,89 +1,105 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HealthTrackerL00184357.Views.DashboardPage"
-             Title="DashboardPage">
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HealthTrackerL00184357.ViewModels"
+    x:Class="HealthTrackerL00184357.Views.DashboardPage"
+    x:DataType="vm:DashboardViewModel"
+    Title="Home"
+    BackgroundColor="#F5F8F6">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="700"
+                             HorizontalOptions="Center">
 
             <Label Text="HealthTrack"
-                   FontSize="28"
-                   FontAttributes="Bold"/>
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#1B6B50" />
 
-            <Label Text="Good Morning, Jayden"/>
+            <Label Text="{Binding Greeting}"
+                   FontSize="16"
+                   TextColor="#52665B" />
 
-            <Border
-                Stroke="#E0E7E3"
-                StrokeThickness="1"
-                Padding="16"
-                BackgroundColor="White">
-
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15"/>
+                    <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
-
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Today's Steps"
-               FontSize="16"
-               TextColor="#52665B"/>
-
-                    <Label Text="6,842"
-               FontSize="30"
-               FontAttributes="Bold"
-               TextColor="#1B6B50"/>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <Image Source="steps.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="TODAY'S STEPS" FontSize="15"
+                               FontAttributes="Bold" TextColor="#1B6B50" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="{Binding StepsText}" FontSize="34" FontAttributes="Bold" TextColor="#1B6B50" />
+                    <ProgressBar Progress="{Binding StepsProgress}" ProgressColor="#1B6B50" />
+                    <Label Text="{Binding StepsGoalText}" FontSize="13" TextColor="#52665B" />
                 </VerticalStackLayout>
-
             </Border>
 
-
-            <Border
-                Stroke="#E0E7E3"
-                StrokeThickness="1"
-                Padding="16"
-                BackgroundColor="White">
-
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15"/>
+                    <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
-
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Latest Weight"
-               FontSize="16"
-               TextColor="#52665B"/>
-
-                    <Label Text="72.4 kg"
-               FontSize="30"
-               FontAttributes="Bold"
-               TextColor="#1B6B50"/>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <Image Source="water.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="WATER TODAY" FontSize="15"
+                               FontAttributes="Bold" TextColor="#1B6B50" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="{Binding WaterText}" FontSize="34" FontAttributes="Bold" TextColor="#1B6B50" />
+                    <ProgressBar Progress="{Binding WaterProgress}" ProgressColor="#1B6B50" />
+                    <Label Text="{Binding WaterGoalText}" FontSize="13" TextColor="#52665B" />
                 </VerticalStackLayout>
-
             </Border>
 
-            <Border
-            Stroke="#E0E7E3"
-            StrokeThickness="1"
-            Padding="16"
-            BackgroundColor="White">
-
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15"/>
+                    <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
-
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Weekly Goal"
-               FontSize="16"
-               TextColor="#52665B"/>
-
-                    <Label Text="4 of 5 workouts completed"
-               FontSize="30"
-               FontAttributes="Bold"
-               TextColor="#1B6B50"/>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <Image Source="activity.png" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="EXERCISE THIS WEEK" FontSize="15"
+                               FontAttributes="Bold" TextColor="#1B6B50" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="{Binding ExerciseText}" FontSize="34" FontAttributes="Bold" TextColor="#1B6B50" />
+                    <ProgressBar Progress="{Binding ExerciseProgress}" ProgressColor="#1B6B50" />
+                    <Label Text="{Binding ExerciseGoalText}" FontSize="13" TextColor="#52665B" />
+                    <Label Text="{Binding WorkoutsText}" FontSize="13" TextColor="#52665B" />
                 </VerticalStackLayout>
-
             </Border>
+
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="LATEST WEIGHT" FontSize="15" FontAttributes="Bold" TextColor="#1B6B50" />
+                    <Label Text="{Binding WeightText}" FontSize="28" FontAttributes="Bold" TextColor="#1B6B50" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="QUICK ACTIONS" FontSize="15" FontAttributes="Bold" TextColor="#1B6B50" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Log activity"
+                        BackgroundColor="#1B6B50"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        Command="{Binding GoToActivityCommand}" />
+                <Button Grid.Column="1"
+                        Text="Add measurement"
+                        BackgroundColor="#1B6B50"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        Command="{Binding GoToMeasurementsCommand}" />
+            </Grid>
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

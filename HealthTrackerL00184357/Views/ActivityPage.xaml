@@ -9,7 +9,7 @@
     Title="Exercise and Activity"
     BackgroundColor="#F5F8F6">
 
-    <ScrollView>
+    <ScrollView x:Name="PageScroll">
         <VerticalStackLayout Padding="20"
                              Spacing="18"
                              MaximumWidthRequest="700"
@@ -50,11 +50,20 @@
                            Keyboard="Numeric"
                            Text="{Binding DistanceText}" />
 
-                    <Button Text="Save Activity"
-                            BackgroundColor="#1B6B50"
-                            TextColor="White"
-                            CornerRadius="12"
-                            Command="{Binding SaveCommand}" />
+                    <Button Text="{Binding SaveButtonText}"
+                           BackgroundColor="#1B6B50"
+                           TextColor="White"
+                           CornerRadius="12"
+                           Command="{Binding SaveCommand}" />
+
+                    <Button Text="Cancel edit"
+                           IsVisible="{Binding IsEditing}"
+                           BackgroundColor="White"
+                           TextColor="#1B6B50"
+                           BorderColor="#1B6B50"
+                           BorderWidth="1"
+                           CornerRadius="12"
+                           Command="{Binding CancelEditCommand}" />        
 
                     <Label Text="{Binding StatusMessage}"
                            TextColor="#1B6B50" />
@@ -91,15 +100,22 @@
                                                FontSize="12"
                                                TextColor="#52665B" />
                                     </VerticalStackLayout>
-                                    <Button Grid.Column="1"
-                                            Text="Delete"
-                                            FontSize="12"
-                                            BackgroundColor="#B3261E"
-                                            TextColor="White"
-                                            CornerRadius="10"
-                                            VerticalOptions="Center"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=DeleteCommand}"
-                                            CommandParameter="{Binding .}" />
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                        <Button Text="Edit"
+                                                FontSize="12"
+                                                BackgroundColor="#1B6B50"
+                                                TextColor="White"
+                                                CornerRadius="10"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=EditCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        <Button Text="Delete"
+                                                FontSize="12"
+                                                BackgroundColor="#B3261E"
+                                                TextColor="White"
+                                                CornerRadius="10"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=DeleteCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
                                 </Grid>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>

@@ -1,20 +1,12 @@
+using HealthTrackerL00184357.ViewModels;
+
 namespace HealthTrackerL00184357.Views;
 
 public partial class SettingsPage : ContentPage
 {
-    public SettingsPage()
+    public SettingsPage(SettingsViewModel viewModel)
     {
         InitializeComponent();
-    }
-
-    private void OnSaveSettingsClicked(object sender, EventArgs e)
-    {
-        if (UnitsPicker.SelectedIndex == -1)
-        {
-            StatusLabel.Text = "Please select your measurement units.";
-            return;
-        }
-
-        StatusLabel.Text = "Preferences updated for this demo.";
+        BindingContext = viewModel;
     }
 }

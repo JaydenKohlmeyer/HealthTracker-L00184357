@@ -11,6 +11,7 @@ public partial class ActivityPage : ContentPage
         InitializeComponent();
         _viewModel = viewModel;
         BindingContext = viewModel;
+        _viewModel.EditStarted += async (_, _) => await PageScroll.ScrollToAsync(0, 0, true);
     }
 
     protected override async void OnAppearing()

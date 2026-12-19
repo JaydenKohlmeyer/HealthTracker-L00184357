@@ -1,20 +1,21 @@
+using HealthTrackerL00184357.ViewModels;
+
 namespace HealthTrackerL00184357.Views;
 
 public partial class ProfilePage : ContentPage
 {
-    public ProfilePage()
+    private readonly ProfileViewModel _viewModel;
+
+    public ProfilePage(ProfileViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel = viewModel;
+        BindingContext = viewModel;
     }
 
-    private void OnSaveProfileClicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        if (string.IsNullOrWhiteSpace(NameEntry.Text))
-        {
-            StatusLabel.Text = "Please enter your name.";
-            return;
-        }
-
-        StatusLabel.Text = "Profile details saved for this demo.";
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

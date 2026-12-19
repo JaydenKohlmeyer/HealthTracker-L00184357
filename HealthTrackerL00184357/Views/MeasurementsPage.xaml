@@ -2,26 +2,29 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:HealthTrackerL00184357.Models"
+    xmlns:vm="clr-namespace:HealthTrackerL00184357.ViewModels"
     x:Class="HealthTrackerL00184357.Views.MeasurementsPage"
+    x:DataType="vm:MeasurementsViewModel"
     Title="Health Measurements"
     BackgroundColor="#F5F8F6">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="18">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="700"
+                             HorizontalOptions="Center">
 
-            <Label
-                Text="Health Measurements"
-                FontSize="28"
-                FontAttributes="Bold"
-                TextColor="#1B6B50" />
+            <Label Text="Health Measurements"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#1B6B50" />
 
-            <Label
-                Text="Record and review your wellbeing measurements."
-                FontSize="14"
-                TextColor="#52665B" />
+            <Label Text="Record and review your wellbeing measurements."
+                   FontSize="14"
+                   TextColor="#52665B" />
 
-            <Border Padding="18" BackgroundColor="White"
-                    Stroke="#E0E7E3">
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
@@ -32,35 +35,38 @@
                            FontAttributes="Bold"
                            TextColor="#1B6B50" />
 
+                    <Label Text="Steps" />
+                    <Entry Placeholder="e.g. 6000"
+                           Keyboard="Numeric"
+                           Text="{Binding StepsText}" />
+
                     <Label Text="Weight (kg)" />
-                    <Entry x:Name="WeightEntry"
-                           Placeholder="e.g. 65"
-                           Keyboard="Numeric" />
+                    <Entry Placeholder="e.g. 65"
+                           Keyboard="Numeric"
+                           Text="{Binding WeightText}" />
 
                     <Label Text="Resting heart rate (bpm)" />
-                    <Entry x:Name="HeartRateEntry"
-                           Placeholder="e.g. 72"
-                           Keyboard="Numeric" />
+                    <Entry Placeholder="e.g. 72"
+                           Keyboard="Numeric"
+                           Text="{Binding HeartRateText}" />
 
                     <Label Text="Water intake (ml)" />
-                    <Entry x:Name="WaterEntry"
-                           Placeholder="e.g. 500"
-                           Keyboard="Numeric" />
+                    <Entry Placeholder="e.g. 500"
+                           Keyboard="Numeric"
+                           Text="{Binding WaterText}" />
 
                     <Button Text="Save Measurement"
                             BackgroundColor="#1B6B50"
                             TextColor="White"
                             CornerRadius="12"
-                            Clicked="OnSaveMeasurementClicked" />
+                            Command="{Binding SaveCommand}" />
 
-                    <Label x:Name="StatusLabel"
-                           Text=""
+                    <Label Text="{Binding StatusMessage}"
                            TextColor="#1B6B50" />
                 </VerticalStackLayout>
             </Border>
 
-            <Border Padding="18" BackgroundColor="White"
-                    Stroke="#E0E7E3">
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
@@ -71,12 +77,45 @@
                            FontAttributes="Bold"
                            TextColor="#1B6B50" />
 
-                    <Label Text="Weight: Sample value"
-                           TextColor="#52665B" />
-                    <Label Text="Heart rate: Sample value"
-                           TextColor="#52665B" />
-                    <Label Text="Water intake: Sample value"
-                           TextColor="#52665B" />
+                    <VerticalStackLayout Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding Measurements}">
+                        <BindableLayout.EmptyView>
+                            <Label Text="No measurements yet. Record your first one above."
+                                   TextColor="#52665B" />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:HealthMeasurement">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding MeasurementType}"
+                                               FontAttributes="Bold"
+                                               TextColor="#1B6B50" />
+                                        <Label Text="{Binding Summary}"
+                                               TextColor="#52665B" />
+                                        <Label Text="{Binding RecordedAt, StringFormat='{0:dd MMM yyyy, HH:mm}'}"
+                                               FontSize="12"
+                                               TextColor="#52665B" />
+                                    </VerticalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                        <Button Text="Edit"
+                                                FontSize="12"
+                                                BackgroundColor="#1B6B50"
+                                                TextColor="White"
+                                                CornerRadius="10"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MeasurementsViewModel}}, Path=EditCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        <Button Text="Delete"
+                                                FontSize="12"
+                                                BackgroundColor="#B3261E"
+                                                TextColor="White"
+                                                CornerRadius="10"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MeasurementsViewModel}}, Path=DeleteCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
 

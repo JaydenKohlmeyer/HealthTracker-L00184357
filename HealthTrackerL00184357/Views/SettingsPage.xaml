@@ -2,39 +2,33 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HealthTrackerL00184357.ViewModels"
     x:Class="HealthTrackerL00184357.Views.SettingsPage"
+    x:DataType="vm:SettingsViewModel"
     Title="Settings"
     BackgroundColor="#F5F8F6">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="18">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="700"
+                             HorizontalOptions="Center">
 
-            <Grid ColumnDefinitions="Auto,*"
-              ColumnSpacing="10">
-
-                <Image
-                Source="settings.png"
-                WidthRequest="30"
-                HeightRequest="30"
-                VerticalOptions="Center" />
-
-                <Label
-                Grid.Column="1"
-                Text="Settings"
-                FontSize="30"
-                FontAttributes="Bold"
-                TextColor="#1B6B50"
-                VerticalOptions="Center" />
-
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Image Source="settings.png" WidthRequest="30" HeightRequest="30" VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="Settings"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="#1B6B50"
+                       VerticalOptions="Center" />
             </Grid>
 
             <Label Text="Personalise your HealthTrack experience."
                    FontSize="14"
                    TextColor="#52665B" />
 
-            <Border Padding="18"
-                    BackgroundColor="White"
-                    Stroke="#E0E7E3">
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
@@ -49,8 +43,8 @@
                         <Label Text="Activity reminders"
                                VerticalOptions="Center"
                                TextColor="#263B31" />
-                        <Switch x:Name="RemindersSwitch"
-                                Grid.Column="1"
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding RemindersEnabled}"
                                 OnColor="#1B6B50" />
                     </Grid>
 
@@ -58,49 +52,47 @@
                         <Label Text="Daily goal notifications"
                                VerticalOptions="Center"
                                TextColor="#263B31" />
-                        <Switch x:Name="NotificationsSwitch"
-                                Grid.Column="1"
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding GoalNotificationsEnabled}"
                                 OnColor="#1B6B50" />
                     </Grid>
-
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Dark mode"
-                           VerticalOptions="Center"
-                           TextColor="#263B31" />
-
-                        <Switch x:Name="DarkModeSwitch"
-                            Grid.Column="1"
-                            IsToggled="False"
-                            OnColor="#1B6B50" />
-                    </Grid>
-
-                    <Label Text="Measurement units"
-                           TextColor="#263B31" />
-
-                    <Picker x:Name="UnitsPicker"
-                            Title="Choose units">
-                        <Picker.Items>
-                            <x:String>Metric (kg, km, cm)</x:String>
-                            <x:String>Imperial (lb, miles, inches)</x:String>
-                        </Picker.Items>
-                    </Picker>
-
-                    <Button Text="Save Preferences"
-                            BackgroundColor="#1B6B50"
-                            TextColor="White"
-                            CornerRadius="12"
-                            Clicked="OnSaveSettingsClicked" />
-
-                    <Label x:Name="StatusLabel"
-                           Text=""
-                           TextColor="#1B6B50" />
                 </VerticalStackLayout>
             </Border>
 
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
 
-            <Border Padding="18"
-                    BackgroundColor="White"
-                    Stroke="#E0E7E3">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="MY DATA"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="#1B6B50" />
+
+                    <Label Text="Your data is stored only on this device."
+                           FontSize="13"
+                           TextColor="#52665B" />
+
+                    <Button Text="Add demo data"
+                            BackgroundColor="#1B6B50"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding AddDemoDataCommand}" />
+
+                    <Button Text="Delete all my data"
+                            BackgroundColor="#B3261E"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding ClearDataCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="#1B6B50"
+                   HorizontalTextAlignment="Center" />
+
+            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="16" />
                 </Border.StrokeShape>
@@ -116,15 +108,15 @@
                            FontAttributes="Bold"
                            TextColor="#263B31" />
 
-                    <Label Text="Version 1.0 — Prototype"
+                    <Label Text="Version 2.0"
                            FontSize="13"
                            TextColor="#52665B" />
 
-                    <Label Text="A wellbeing tracking prototype designed to help users record activities, review measurements and monitor personal goals."
+                    <Label Text="A personal wellbeing and activity tracker for Digital Health Ireland. It helps you record activities and measurements, set goals and review your progress."
                            FontSize="14"
                            TextColor="#52665B" />
 
-                    <Label Text="This prototype uses example data and does not provide medical advice."
+                    <Label Text="HealthTrack is not a medical app and does not provide diagnosis or medical advice."
                            FontSize="12"
                            TextColor="#52665B" />
                 </VerticalStackLayout>

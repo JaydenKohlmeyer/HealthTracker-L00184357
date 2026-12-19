@@ -1,33 +1,21 @@
+using HealthTrackerL00184357.ViewModels;
+
 namespace HealthTrackerL00184357.Views;
 
 public partial class GoalsPage : ContentPage
 {
-    public GoalsPage()
+    private readonly GoalsViewModel _viewModel;
+
+    public GoalsPage(GoalsViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel = viewModel;
+        BindingContext = viewModel;
     }
 
-    private async void OnEditGoalsClicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        string result = await DisplayPromptAsync(
-            "Edit Daily Steps Goal",
-            "Enter your new daily steps target:",
-            accept: "Save",
-            cancel: "Cancel",
-            keyboard: Keyboard.Numeric);
-
-        if (string.IsNullOrWhiteSpace(result))
-            return;
-
-        if (!int.TryParse(result, out int goal) || goal <= 0)
-        {
-            await DisplayAlertAsync(
-                "Invalid goal",
-                "Please enter a whole number greater than zero.",
-                "OK");
-            return;
-        }
-
-        StatusLabel.Text = $"New daily steps goal: {goal:N0}";
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

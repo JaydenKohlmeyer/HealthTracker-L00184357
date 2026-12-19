@@ -25,6 +25,25 @@ namespace HealthTrackerL00184357
             builder.Services.AddTransient<ActivityViewModel>();
             builder.Services.AddTransient<ActivityPage>();
 
+            builder.Services.AddTransient<MeasurementsViewModel>();
+            builder.Services.AddTransient<MeasurementsPage>();
+
+            builder.Services.AddTransient<ProfileViewModel>();
+            builder.Services.AddTransient<ProfilePage>();
+            builder.Services.AddTransient<GoalsViewModel>();
+            builder.Services.AddTransient<GoalsPage>();
+
+            builder.Services.AddSingleton<SummaryService>();
+            builder.Services.AddTransient<DashboardViewModel>();
+            builder.Services.AddTransient<DashboardPage>();
+
+            builder.Services.AddTransient<StatisticsViewModel>();
+            builder.Services.AddTransient<StatisticsPage>();
+
+            builder.Services.AddSingleton<SettingsService>();
+            builder.Services.AddTransient<SettingsViewModel>();
+            builder.Services.AddTransient<SettingsPage>();
+
             return builder.Build();
         }
     }

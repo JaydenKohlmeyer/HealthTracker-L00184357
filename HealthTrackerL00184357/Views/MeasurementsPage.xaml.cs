@@ -1,22 +1,21 @@
+using HealthTrackerL00184357.ViewModels;
+
 namespace HealthTrackerL00184357.Views;
 
 public partial class MeasurementsPage : ContentPage
 {
-    public MeasurementsPage()
+    private readonly MeasurementsViewModel _viewModel;
+
+    public MeasurementsPage(MeasurementsViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel = viewModel;
+        BindingContext = viewModel;
     }
 
-    private void OnSaveMeasurementClicked(object sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        if (string.IsNullOrWhiteSpace(WeightEntry.Text) &&
-            string.IsNullOrWhiteSpace(HeartRateEntry.Text) &&
-            string.IsNullOrWhiteSpace(WaterEntry.Text))
-        {
-            StatusLabel.Text = "Please enter at least one measurement.";
-            return;
-        }
-
-        StatusLabel.Text = "Measurement recorded for this demo.";
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

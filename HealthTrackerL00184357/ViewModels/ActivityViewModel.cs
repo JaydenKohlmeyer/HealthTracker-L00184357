@@ -6,22 +6,28 @@ using HealthTrackerL00184357.Services;
 
 namespace HealthTrackerL00184357.ViewModels;
 
-/// <summary>
-/// Logic for recording, listing and deleting exercise activities.
-/// </summary>
 public partial class ActivityViewModel : ObservableObject
 {
     private readonly DatabaseService _database;
+    private ActivityRecord? _editing;
 
     public ActivityViewModel(DatabaseService database)
     {
         _database = database;
     }
 
-    public List<string> ActivityTypes { get; } =
-        ["Walking", "Running", "Cycling", "Swimming", "Gym workout"];
+    /// This here is raised when a record is loaded into the form so the page can scroll up to it
+    public event EventHandler? EditStarted;
+
+    public IReadOnlyList<string> ActivityTypes => ActivityCatalog.All;
 
     public ObservableCollection<ActivityRecord> Activities { get; } = [];
+
+    public string SaveButtonText => IsEditing ? "Update Activity" : "Save Activity";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SaveButtonText))]
+    private bool _isEditing;
 
     [ObservableProperty]
     private string? _selectedActivityType;
@@ -55,6 +61,30 @@ public partial class ActivityViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void Edit(ActivityRecord? record)
+    {
+        if (record is null)
+        {
+            return;
+        }
+
+        _editing = record;
+        SelectedActivityType = record.ActivityType;
+        DurationText = record.DurationMinutes.ToString();
+        DistanceText = record.DistanceKm?.ToString() ?? string.Empty;
+        IsEditing = true;
+        StatusMessage = "Editing activity. Change the details and press Update.";
+        EditStarted?.Invoke(this, EventArgs.Empty);
+    }
+
+    [RelayCommand]
+    private void CancelEdit()
+    {
+        ResetForm();
+        StatusMessage = "Edit cancelled.";
+    }
+
+    [RelayCommand]
     private async Task SaveAsync()
     {
         if (string.IsNullOrEmpty(SelectedActivityType))
@@ -63,41 +93,51 @@ public partial class ActivityViewModel : ObservableObject
             return;
         }
 
-        if (!int.TryParse(DurationText, out int duration) || duration <= 0)
+        if (!int.TryParse(DurationText, out int duration) || duration <= 0 || duration > 1440)
         {
-            StatusMessage = "Enter a duration greater than zero.";
+            StatusMessage = "Enter a duration between 1 and 1440 minutes.";
             return;
         }
 
         double? distance = null;
         if (!string.IsNullOrWhiteSpace(DistanceText))
         {
-            if (!double.TryParse(DistanceText, out double parsed) || parsed < 0)
+            if (!double.TryParse(DistanceText, out double parsed) || parsed < 0 || parsed > 1000)
             {
-                StatusMessage = "Distance must be a number of zero or more.";
+                StatusMessage = "Distance must be between 0 and 1000 km.";
                 return;
             }
 
             distance = parsed;
         }
 
+        bool wasEditing = _editing is not null;
+
         var record = new ActivityRecord
         {
+            Id = _editing?.Id ?? 0,
             ActivityType = SelectedActivityType,
             DurationMinutes = duration,
             DistanceKm = distance,
-            RecordedAt = DateTime.Now
+            RecordedAt = _editing?.RecordedAt ?? DateTime.Now
         };
 
         try
         {
             await _database.SaveActivityAsync(record);
-            Activities.Insert(0, record);
 
-            SelectedActivityType = null;
-            DurationText = string.Empty;
-            DistanceText = string.Empty;
-            StatusMessage = "Activity saved.";
+            int index = _editing is null ? -1 : Activities.IndexOf(_editing);
+            if (index >= 0)
+            {
+                Activities[index] = record;
+            }
+            else
+            {
+                Activities.Insert(0, record);
+            }
+
+            ResetForm();
+            StatusMessage = wasEditing ? "Activity updated." : "Activity saved.";
         }
         catch (Exception ex)
         {
@@ -129,6 +169,12 @@ public partial class ActivityViewModel : ObservableObject
         {
             await _database.DeleteActivityAsync(record);
             Activities.Remove(record);
+
+            if (_editing?.Id == record.Id)
+            {
+                ResetForm();
+            }
+
             StatusMessage = "Activity deleted.";
         }
         catch (Exception ex)
@@ -136,5 +182,14 @@ public partial class ActivityViewModel : ObservableObject
             StatusMessage = "Sorry, the activity could not be deleted.";
             System.Diagnostics.Debug.WriteLine(ex);
         }
+    }
+
+    private void ResetForm()
+    {
+        _editing = null;
+        IsEditing = false;
+        SelectedActivityType = null;
+        DurationText = string.Empty;
+        DistanceText = string.Empty;
     }
 }
