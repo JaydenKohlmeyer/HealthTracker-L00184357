@@ -5,6 +5,7 @@
     xmlns:models="clr-namespace:HealthTrackerL00184357.Models"
     xmlns:vm="clr-namespace:HealthTrackerL00184357.ViewModels"
     x:Class="HealthTrackerL00184357.Views.ActivityPage"
+    x:Name="activityPage"
     x:DataType="vm:ActivityViewModel"
     Title="Exercise and Activity"
     BackgroundColor="#F5F8F6">
@@ -106,14 +107,14 @@
                                                 BackgroundColor="#1B6B50"
                                                 TextColor="White"
                                                 CornerRadius="10"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=EditCommand}"
+                                                Command="{Binding Source={x:Reference activityPage}, Path=BindingContext.EditCommand}"
                                                 CommandParameter="{Binding .}" />
                                         <Button Text="Delete"
                                                 FontSize="12"
                                                 BackgroundColor="#B3261E"
                                                 TextColor="White"
                                                 CornerRadius="10"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=DeleteCommand}"
+                                                Command="{Binding Source={x:Reference activityPage}, Path=BindingContext.DeleteCommand}"
                                                 CommandParameter="{Binding .}" />
                                     </HorizontalStackLayout>
                                 </Grid>
