@@ -24,40 +24,9 @@
                        VerticalOptions="Center" />
             </Grid>
 
-            <Label Text="Personalise your HealthTrack experience."
+            <Label Text="Manage your data and learn about HealthTrack."
                    FontSize="14"
                    TextColor="#52665B" />
-
-            <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="16" />
-                </Border.StrokeShape>
-
-                <VerticalStackLayout Spacing="16">
-                    <Label Text="PREFERENCES"
-                           FontSize="15"
-                           FontAttributes="Bold"
-                           TextColor="#1B6B50" />
-
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Activity reminders"
-                               VerticalOptions="Center"
-                               TextColor="#263B31" />
-                        <Switch Grid.Column="1"
-                                IsToggled="{Binding RemindersEnabled}"
-                                OnColor="#1B6B50" />
-                    </Grid>
-
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Daily goal notifications"
-                               VerticalOptions="Center"
-                               TextColor="#263B31" />
-                        <Switch Grid.Column="1"
-                                IsToggled="{Binding GoalNotificationsEnabled}"
-                                OnColor="#1B6B50" />
-                    </Grid>
-                </VerticalStackLayout>
-            </Border>
 
             <Border Padding="18" BackgroundColor="White" Stroke="#E0E7E3">
                 <Border.StrokeShape>

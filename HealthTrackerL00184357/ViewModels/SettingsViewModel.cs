@@ -6,39 +6,15 @@ namespace HealthTrackerL00184357.ViewModels;
 
 public partial class SettingsViewModel : ObservableObject
 {
-    private readonly SettingsService _settings;
     private readonly DatabaseService _database;
 
-    public SettingsViewModel(SettingsService settings, DatabaseService database)
+    public SettingsViewModel(DatabaseService database)
     {
-        _settings = settings;
         _database = database;
-
-        // Assign the fields directly so loading does not trigger the change handlers.
-        _remindersEnabled = settings.RemindersEnabled;
-        _goalNotificationsEnabled = settings.GoalNotificationsEnabled;
     }
-
-    [ObservableProperty]
-    private bool _remindersEnabled;
-
-    [ObservableProperty]
-    private bool _goalNotificationsEnabled;
 
     [ObservableProperty]
     private string _statusMessage = string.Empty;
-
-    partial void OnRemindersEnabledChanged(bool value)
-    {
-        _settings.RemindersEnabled = value;
-        StatusMessage = "Preference saved.";
-    }
-
-    partial void OnGoalNotificationsEnabledChanged(bool value)
-    {
-        _settings.GoalNotificationsEnabled = value;
-        StatusMessage = "Preference saved.";
-    }
 
     [RelayCommand]
     private async Task AddDemoDataAsync()

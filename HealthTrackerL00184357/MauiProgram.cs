@@ -40,7 +40,6 @@ namespace HealthTrackerL00184357
             builder.Services.AddTransient<StatisticsViewModel>();
             builder.Services.AddTransient<StatisticsPage>();
 
-            builder.Services.AddSingleton<SettingsService>();
             builder.Services.AddTransient<SettingsViewModel>();
             builder.Services.AddTransient<SettingsPage>();
 
